@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>入試対策演習 03 — 問題解説</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700&family=Noto+Sans+JP:wght@400;500;700&family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f4ee;
+    --surface: #ffffff;
+    --ink: #1a1612;
+    --ink-soft: #5a5248;
+    --accent: #c0392b;
+    --accent2: #2471a3;
+    --accent3: #1e8449;
+    --gold: #b7860b;
+    --border: #d8d0c4;
+    --highlight: #fdf3e3;
+    --tag-bg: #eaf4fb;
+    --wrong: #fdecea;
+    --right: #eafaf1;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    font-family: 'Noto Sans JP', sans-serif;
+    color: var(--ink);
+    line-height: 1.8;
+    font-size: 15px;
+  }
+
+  /* ─── Header ─── */
+  header {
+    background: var(--ink);
+    color: #f7f4ee;
+    padding: 2.5rem 2rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 220px; height: 220px;
+    border: 40px solid rgba(192,57,43,0.18);
+    border-radius: 50%;
+  }
+  header .label {
+    font-size: 11px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-family: 'Source Code Pro', monospace;
+    margin-bottom: .4rem;
+  }
+  header h1 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 1.9rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+    line-height: 1.3;
+  }
+  header .sub {
+    margin-top: .6rem;
+    font-size: 13px;
+    color: #b0a898;
+  }
+
+  /* ─── Nav tabs ─── */
+  nav {
+    display: flex;
+    gap: 0;
+    background: var(--ink);
+    border-top: 1px solid #2a2520;
+    overflow-x: auto;
+  }
+  nav button {
+    flex: none;
+    background: none;
+    border: none;
+    color: #a09888;
+    padding: .75rem 1.4rem;
+    font-size: 13px;
+    font-family: 'Noto Sans JP', sans-serif;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+    transition: all .2s;
+  }
+  nav button:hover { color: #f0ece4; }
+  nav button.active { color: #f0ece4; border-bottom-color: var(--accent); }
+
+  /* ─── Main layout ─── */
+  main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 2rem 1.2rem 4rem;
+  }
+
+  .section { display: none; }
+  .section.visible { display: block; }
+
+  /* ─── Section title ─── */
+  .section-title {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--ink);
+    padding-bottom: .5rem;
+    border-bottom: 3px solid var(--accent);
+    margin-bottom: 1.6rem;
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+  }
+  .section-title .num {
+    background: var(--accent);
+    color: #fff;
+    font-size: 11px;
+    padding: .15rem .5rem;
+    border-radius: 3px;
+    letter-spacing: .08em;
+    font-family: 'Source Code Pro', monospace;
+  }
+
+  /* ─── Problem block ─── */
+  .problem-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 1.8rem;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,.05);
+  }
+  .pb-header {
+    background: var(--ink);
+    color: #f0ece4;
+    padding: .65rem 1.2rem;
+    font-size: 13px;
+    font-family: 'Source Code Pro', monospace;
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+  }
+  .pb-header .badge {
+    background: var(--accent);
+    color: #fff;
+    padding: .1rem .4rem;
+    border-radius: 3px;
+    font-size: 10px;
+  }
+  .pb-body { padding: 1.2rem 1.4rem; }
+
+  /* ─── Answer box ─── */
+  .answer-box {
+    background: var(--right);
+    border-left: 4px solid var(--accent3);
+    border-radius: 0 6px 6px 0;
+    padding: .8rem 1rem;
+    margin: .8rem 0;
+    font-size: 14px;
+  }
+  .answer-box .ans-label {
+    font-size: 10px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--accent3);
+    font-family: 'Source Code Pro', monospace;
+    margin-bottom: .2rem;
+  }
+  .answer-box .ans-val {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  /* ─── Reorder display ─── */
+  .reorder-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+    margin: .6rem 0;
+  }
+  .token {
+    display: inline-flex;
+    align-items: center;
+    gap: .2rem;
+    padding: .25rem .55rem;
+    border-radius: 4px;
+    font-size: 13px;
+    font-family: 'Source Code Pro', monospace;
+  }
+  .token.key { background: #2471a3; color: #fff; font-weight: 700; }
+  .token.normal { background: #e8e0d4; color: var(--ink); }
+  .token.skip { background: #fdecea; color: var(--accent); text-decoration: line-through; }
+  .token .idx { font-size: 9px; opacity: .7; margin-right: .15rem; }
+
+  /* ─── Explanation prose ─── */
+  .explain {
+    background: var(--highlight);
+    border: 1px solid #e8d8b0;
+    border-radius: 6px;
+    padding: .9rem 1.1rem;
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    line-height: 1.9;
+    margin-top: .8rem;
+  }
+  .explain strong { color: var(--ink); }
+
+  /* ─── Key point pill ─── */
+  .key-point {
+    display: inline-flex;
+    align-items: center;
+    gap: .3rem;
+    background: var(--tag-bg);
+    border: 1px solid #aed6f1;
+    border-radius: 20px;
+    padding: .2rem .7rem;
+    font-size: 12px;
+    color: var(--accent2);
+    font-weight: 700;
+    margin: .3rem .2rem .3rem 0;
+  }
+
+  /* ─── Table styles ─── */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin: .8rem 0;
+  }
+  .data-table th {
+    background: var(--ink);
+    color: #f0ece4;
+    padding: .5rem .7rem;
+    text-align: left;
+    font-weight: 500;
+    font-size: 12px;
+  }
+  .data-table td {
+    padding: .45rem .7rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .data-table tr:nth-child(even) td { background: #f5f0e8; }
+  .data-table tr.highlight td { background: #fdf3e3; font-weight: 700; }
+
+  /* ─── Choices list ─── */
+  .choices { list-style: none; margin: .6rem 0; }
+  .choices li {
+    display: flex;
+    align-items: flex-start;
+    gap: .6rem;
+    padding: .45rem .6rem;
+    border-radius: 5px;
+    font-size: 13.5px;
+    margin-bottom: .3rem;
+    border: 1px solid transparent;
+  }
+  .choices li.correct { background: var(--right); border-color: #82e0aa; }
+  .choices li.wrong   { background: var(--wrong); border-color: #f1948a; color: #888; }
+  .choices li .ci {
+    flex-shrink: 0;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    font-family: 'Source Code Pro', monospace;
+  }
+  .choices li.correct .ci { background: var(--accent3); color: #fff; }
+  .choices li.wrong   .ci { background: #e0d8d0; color: #888; }
+  .choices li .reason { font-size: 12px; color: var(--ink-soft); margin-top: .15rem; display: block; }
+
+  /* ─── Diagram / figure boxes ─── */
+  .fig-box {
+    border: 2px dashed var(--border);
+    border-radius: 8px;
+    padding: 1.2rem;
+    margin: .8rem 0;
+    background: #fafaf8;
+    text-align: center;
+  }
+  .fig-box svg { max-width: 100%; }
+
+  /* ─── Mini score chart ─── */
+  .calc-box {
+    background: var(--ink);
+    color: #f0ece4;
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    font-family: 'Source Code Pro', monospace;
+    font-size: 13px;
+    margin: .8rem 0;
+  }
+  .calc-box .calc-row { display: flex; justify-content: space-between; padding: .25rem 0; border-bottom: 1px solid #2e2a26; }
+  .calc-box .calc-row:last-child { border-bottom: none; padding-top: .4rem; color: var(--gold); font-weight: 700; font-size: 14px; }
+
+  /* ─── Passage card ─── */
+  .passage {
+    background: #fdfcf8;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent2);
+    border-radius: 0 6px 6px 0;
+    padding: 1rem 1.2rem;
+    font-size: 13.5px;
+    line-height: 2;
+    margin: .8rem 0;
+    color: var(--ink-soft);
+  }
+  .passage strong { color: var(--accent); }
+  .passage em { color: var(--accent2); font-style: normal; background: var(--tag-bg); padding: 0 .2rem; border-radius: 2px; }
+
+  /* ─── Paragraph grouping diagram ─── */
+  .para-group {
+    display: flex;
+    gap: .5rem;
+    margin: .8rem 0;
+    flex-wrap: wrap;
+  }
+  .para-block {
+    border-radius: 6px;
+    padding: .5rem .9rem;
+    font-size: 13px;
+    font-family: 'Source Code Pro', monospace;
+    font-weight: 700;
+    text-align: center;
+    min-width: 60px;
+  }
+  .para-block.g1 { background: #eafaf1; border: 2px solid #82e0aa; color: var(--accent3); }
+  .para-block.g2 { background: #eaf4fb; border: 2px solid #85c1e9; color: var(--accent2); }
+  .para-block.g3 { background: #fdf3e3; border: 2px solid #f0b27a; color: var(--gold); }
+  .para-block .label { font-size: 10px; font-weight: 400; opacity: .75; margin-top: .15rem; }
+  .group-connector { align-self: center; color: var(--border); font-size: 1.2rem; }
+
+  /* ─── Abstract painting diagram ─── */
+  .abstract-desc { font-size: 13.5px; line-height: 2; }
+  .abstract-desc .elem { color: var(--accent2); font-weight: 700; }
+
+  /* ─── Scrollable ─── */
+  .scroll-x { overflow-x: auto; }
+
+  @media (max-width: 600px) {
+    header h1 { font-size: 1.4rem; }
+    main { padding: 1.2rem .8rem 3rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="label">入試対策演習 03 · 問題解説</div>
+  <h1>第03回 英語 解説まとめ</h1>
+  <div class="sub">語句整序 / 図表読み取り / ビジュアル照合 / 物語文読解 / 構文</div>
+</header>
+
+<nav>
+  <button class="active" onclick="show('s1',this)">① 語句整序</button>
+  <button onclick="show('s2',this)">② 図表問題（第４問）</button>
+  <button onclick="show('s3',this)">③ ビジュアル（第５問）</button>
+  <button onclick="show('s4',this)">④ 物語文（第６問）</button>
+  <button onclick="show('s5',this)">⑤ 構文</button>
+</nav>
+
+<main>
+
+<!-- ===================== ① 語句整序 ===================== -->
+<div id="s1" class="section visible">
+  <div class="section-title"><span class="num">SECTION 1</span>語句整序問題</div>
+
+  <div class="explain" style="margin-bottom:1.2rem;">
+    <strong>攻略ポイント：</strong>述語（動詞）を先に確定し、文全体の骨格（S＋V＋O/C）を組み立ててから残りを埋める。<br>
+    慣用構文（<em>have no idea</em>、<em>be made clear</em>、<em>such ... that</em>など）を丸ごと覚えているかがカギ。
+  </div>
+
+  <!-- 例題 -->
+  <div class="problem-block">
+    <div class="pb-header"><span class="badge">例題</span> It took me a while to adjust myself …</div>
+    <div class="pb-body">
+      <p style="margin-bottom:.6rem;font-size:13.5px;">「新しい環境に慣れるのにしばらくかかった」</p>
+      <div class="answer-box">
+        <div class="ans-label">正解順序</div>
+        <div class="ans-val">⑤④②①⑦⑥③</div>
+      </div>
+      <div class="reorder-wrap">
+        <span class="token key"><span class="idx">⑤</span>It</span>
+        <span class="token key"><span class="idx">④</span>took</span>
+        <span class="token normal"><span class="idx">②</span>me</span>
+        <span class="token normal"><span class="idx">①</span>a while</span>
+        <span class="token normal"><span class="idx">⑦</span>to</span>
+        <span class="token normal"><span class="idx">⑥</span>adjust</span>
+        <span class="token normal"><span class="idx">③</span>myself</span>
+      </div>
+      <div class="explain">
+        <span class="key-point">▶ it takes … to不定詞</span>
+        <strong>It takes ＋人＋時間＋to不定詞</strong>「（人が）〜するのに（時間が）かかる」<br>
+        → 過去形 <strong>took</strong> が述語。<em>a while</em>「しばらく」が時間に相当。
+      </div>
+    </div>
+  </div>
+
+  <!-- (1) -->
+  <div class="problem-block">
+    <div class="pb-header"><span class="badge">(1)</span> Desmond had no idea what Molly wanted to do.</div>
+    <div class="pb-body">
+      <p style="margin-bottom:.6rem;font-size:13.5px;">「デズモンドは、モリーが何をしたいのか全く知らなかった」</p>
+      <div class="answer-box">
+        <div class="ans-label">正解順序（④不要）</div>
+        <div class="ans-val">②⑥③⑨⑤⑧⑦①　※④knew は不要</div>
+      </div>
+      <div class="reorder-wrap">
+        <span class="token key"><span class="idx">②</span>had</span>
+        <span class="token key"><span class="idx">⑥</span>no</span>
+        <span class="token key"><span class="idx">③</span>idea</span>
+        <span class="token normal"><span class="idx">⑨</span>what</span>
+        <span class="token normal"><span class="idx">⑤</span>Molly</span>
+        <span class="token normal"><span class="idx">⑧</span>wanted</span>
+        <span class="token normal"><span class="idx">⑦</span>to</span>
+        <span class="token normal"><span class="idx">①</span>do</span>
+        <span class="token skip"><span class="idx">④</span>knew</span>
+      </div>
+      <div class="explain">
+        <span class="key-point">▶ have no idea + 間接疑問</span>
+        <strong>have no idea what …</strong>「〜が何なのかまったく知らない／わからない」<br>
+        間接疑問文のため、what節の語順は <strong>疑問詞＋S＋V</strong>（正規語順）。<br>
+        <em>knew</em>（④）が不要語。述語は <em>had</em> ひとつ。
+      </div>
+    </div>
+  </div>
+
+  <!-- (2) -->
+  <div class="problem-block">
+    <div class="pb-header"><span class="badge">(2)</span> It will soon be made clear who did it.</div>
+    <div class="pb-body">
+      <p style="margin-bottom:.6rem;font-size:13.5px;">「誰がそれをしたのかが、まもなく明らかにされるだろう」</p>
+      <div class="answer-box">
+        <div class="ans-label">正解順序</div>
+        <div class="ans-val">④③②⑤①</div>
+      </div>
+      <div class="reorder-wrap">
+        <span class="token key"><span class="idx">④</span>be</span>
+        <span class="token key"><span class="idx">③</span>made</span>
+        <span class="token key"><span class="idx">②</span>clear</span>
+        <span class="token normal"><span class="idx">⑤</span>who</span>
+        <span class="token normal"><span class="idx">①</span>did</span>
+      </div>
+      <div class="explain">
+        <span class="key-point">▶ It be made clear that/wh-節</span>
+        形式主語 <strong>It</strong> ＋受動態 <strong>be made clear</strong> ＋真主語（who節）<br>
+        will のあとは <em>be made clear</em>（受動態）の流れ。<br>
+        「誰がやったか」が明らかになる → <em>who did it</em> が真主語節。
+      </div>
+    </div>
+  </div>
+
+  <!-- (3) -->
+  <div class="problem-block">
+    <div class="pb-header"><span class="badge">(3)</span> … in such a hurry that none of us knew what happened</div>
+    <div class="pb-body">
+      <p style="margin-bottom:.6rem;font-size:13.5px;">「私たちは急いでその場を離れたため、誰も何が起こったか知らなかった」</p>
+      <div class="answer-box">
+        <div class="ans-label">正解順序</div>
+        <div class="ans-val">⑤③④⑥②①⑦</div>
+      </div>
+      <div class="reorder-wrap">
+        <span class="token key"><span class="idx">⑤</span>that</span>
+        <span class="token key"><span class="idx">③</span>none</span>
+        <span class="token normal"><span class="idx">④</span>of</span>
+        <span class="token normal"><span class="idx">⑥</span>us</span>
+        <span class="token normal"><span class="idx">②</span>knew</span>
+        <span class="token normal"><span class="idx">①</span>what</span>
+        <span class="token normal"><span class="idx">⑦</span>happened</span>
+      </div>
+      <div class="explain">
+        <span class="key-point">▶ such … that 構文</span>
+        <strong>such + 名詞 + that S V</strong>「とても〜なので…だ」<br>
+        前置きの <em>in such a hurry</em> があるので that節で結果を述べる。<br>
+        <em>none of us</em>「私たちの誰も〜ない」＋間接疑問 <em>what happened</em>。
+      </div>
+    </div>
+  </div>
+
+  <!-- (4) -->
+  <div class="problem-block">
+    <div class="pb-header"><span class="badge">(4)</span> Another forty-minutes' walk along the beach gave me …</div>
+    <div class="pb-body">
+      <p style="margin-bottom:.6rem;font-size:13.5px;">「海岸沿いのさらに40分の散歩でその晩は食欲がわいた」</p>
+      <div class="answer-box">
+        <div class="ans-label">正解順序</div>
+        <div class="ans-val">②⑥③①⑤④</div>
+      </div>
+      <div class="reorder-wrap">
+        <span class="token key"><span class="idx">②</span>Another</span>
+        <span class="token key"><span class="idx">⑥</span>forty-minutes'</span>
+        <span class="token key"><span class="idx">③</span>walk</span>
+        <span class="token normal"><span class="idx">①</span>along</span>
+        <span class="token normal"><span class="idx">⑤</span>the beach</span>
+        <span class="token normal"><span class="idx">④</span>gave</span>
+      </div>
+      <div class="explain">
+        <span class="key-point">▶ 名詞句主語 + gave</span>
+        <strong>Another ＋ 時間's ＋ walk</strong>「さらに〜の散歩」が長い名詞句主語。<br>
+        <em>forty-minutes'</em> は所有格（時間の所有格）表現。<br>
+        述語は <em>gave</em>（SVOO文型）: gave me a good appetite。
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== ② 図表問題（第４問） ===================== -->
+<div id="s2" class="section">
+  <div class="section-title"><span class="num">SECTION 2</span>ビジュアル問題 — 図表・広告読み取り（第４問）</div>
+
+  <!-- Part A -->
+  <h3 style="font-size:.95rem;margin-bottom:.8rem;color:var(--accent2);">Ａ　ひまわり衛星の表</h3>
+
+  <div class="scroll-x">
+  <table class="data-table">
+    <tr>
+      <th>衛星名</th><th>打上日</th><th>打上場所</th><th>ロケット</th><th>重量(kg)</th><th>稼働期間</th>
+    </tr>
+    <tr><td>Himawari 1</td><td>1977/7/14</td><td>フロリダ, USA</td><td>Delta</td><td>325</td><td>1978.4 – 1984.6</td></tr>
+    <tr><td>Himawari 2</td><td>1981/8/11</td><td>種子島</td><td>N-II</td><td>296</td><td>1982.4 – 1984.9</td></tr>
+    <tr><td>Himawari 3</td><td>1984/8/3</td><td>種子島</td><td>N-II</td><td>303</td><td>1984.9 – 1989.12</td></tr>
+    <tr><td>Himawari 4</td><td>1989/9/6</td><td>種子島</td><td>H-I</td><td>325</td><td>1989.12 – 1995.6</td></tr>
+    <tr><td>Himawari 5</td><td>1995/3/18</td><td>種子島</td><td>H-II</td><td>344</td><td>1995.6 – 2003.5</td></tr>
+    <tr class="highlight"><td>Himawari 6</td><td>2005/2/26</td><td>種子島</td><td>H-IIA</td><td><strong>1,250</strong></td><td>2005.6 –</td></tr>
+  </table>
+  </div>
+
+  <!-- 問1 -->
+  <div class="problem-block">
+    <div class="pb-header"><span class="badge">問1 / 36</span> 空所に入る語：衛星の「何」が約6年だったか</div>
+    <div class="pb-body">
+      <ul class="choices">
+        <li class="wrong"><span class="ci">①</span><div>a launch date（打上日時）<span class="reason">→ 打上日は表に列記されており「6年」と対応しない</span></div></li>
+        <li class="correct"><span class="ci">②</span><div>an operating lifetime（寿命／稼働期間）<span class="reason">→ 第3段落第2文「Himawari 2's operations were taken over…」から、文脈は稼働期間の話</span></div></li>
+        <li class="wrong"><span class="ci">③</span><div>an out-of-service period（稼動休止期間）<span class="reason">→ 空白期間は一部だけで「6年」ではない</span></div></li>
+        <li class="wrong"><span class="ci">④</span><div>a repair time（修理期間）<span class="reason">→ 修理期間の記述はない</span></div></li>
+      </ul>
+      <div class="explain">
+        各衛星の稼働期間を計算すると：1号≒6年、3号≒5年3ヶ月、4号≒5年半、5号≒8年。<strong>「約6年」＝ an operating lifetime</strong> が適切。
+      </div>
+    </div>
+  </div>
+
+  <!-- 問2 -->
+  <div class="problem-block">
+    <div class="pb-header"><span class="badge">問2 / 37</span> Himawari 6 について正しいもの</div>
+    <div class="pb-body">
+      <ul class="choices">
+        <li class="correct"><span class="ci">①</span><div>It is bigger than the others because it has additional functions.<span class="reason">→ 第4段落第1文と一致：「航空管制機能も追加」のため大型化</span></div></li>
+        <li class="wrong"><span class="ci">②</span><div>It is just five times the weight of Himawari 1.<span class="reason">→ 1,250 ÷ 325 ≈ 3.84倍。「ちょうど5倍」ではない</span></div></li>
+        <li class="wrong"><span class="ci">③</span><div>It was taken into space by a Delta rocket from Florida.<span class="reason">→ 表より打上場所は種子島、ロケットはH-IIA</span></div></li>
+        <li class="wrong"><span class="ci">④</span><div>It went into service immediately after its launch.<span class="reason">→ 打上は2005/2/26、稼働開始は2005/6（約4ヶ月後）</span></div></li>
+      </ul>
+
+      <!-- 重量比 figure -->
+      <div class="fig-box">
+        <svg viewBox="0 0 340 90" xmlns="http://www.w3.org/2000/svg" style="max-width:340px;">
+          <rect x="10" y="30" width="30" height="40" rx="3" fill="#5d8aa8"/>
+          <text x="25" y="26" text-anchor="middle" font-size="9" fill="#555">1号</text>
+          <text x="25" y="82" text-anchor="middle" font-size="9" fill="#555">325kg</text>
+
+          <rect x="55" y="40" width="28" height="30" rx="3" fill="#5d8aa8"/>
+          <text x="69" y="36" text-anchor="middle" font-size="9" fill="#555">2号</text>
+          <text x="69" y="82" text-anchor="middle" font-size="9" fill="#555">296kg</text>
+
+          <rect x="98" y="38" width="29" height="32" rx="3" fill="#5d8aa8"/>
+          <text x="112" y="34" text-anchor="middle" font-size="9" fill="#555">3号</text>
+          <text x="112" y="82" text-anchor="middle" font-size="9" fill="#555">303kg</text>
+
+          <rect x="142" y="30" width="30" height="40" rx="3" fill="#5d8aa8"/>
+          <text x="157" y="26" text-anchor="middle" font-size="9" fill="#555">4号</text>
+          <text x="157" y="82" text-anchor="middle" font-size="9" fill="#555">325kg</text>
+
+          <rect x="187" y="25" width="32" height="45" rx="3" fill="#5d8aa8"/>
+          <text x="203" y="21" text-anchor="middle" font-size="9" fill="#555">5号</text>
+          <text x="203" y="82" text-anchor="middle" font-size="9" fill="#555">344kg</text>
+
+          <rect x="235" y="5" width="80" height="65" rx="3" fill="#c0392b"/>
+          <text x="275" y="82" text-anchor="middle" font-size="9" fill="#c0392b" font-weight="bold">1,250kg</text>
+          <text x="275" y="38" text-anchor="middle" font-size="9" fill="#fff">6号</text>
+          <text x="275" y="50" text-anchor="middle" font-size="8" fill="#ffe">(約3.8倍)</text>
+        </svg>
+        <p style="font-size:11px;color:#888;margin-top:.3rem;">※ 高さは重量に比例</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 問3 -->
+  <div class="problem-block">
+    <div class="pb-header"><span class="badge">問3 / 38</span> 2003年以後、日本はどうやって衛星気象データを取得したか</div>
+    <div class="pb-body">
+      <ul class="choices">
+        <li class="correct"><span class="ci">①</span><div>An American satellite provided Japan with data.<span class="reason">→ 第3段落第4文「information from an American satellite was used for two years」</span></div></li>
+        <li class="wrong"><span class="ci">②</span><div>Functional Himawari satellites collected data.<span class="reason">→ 第3段落第3文「there was no functional Himawari satellite」と矛盾</span></div></li>
+        <li class="wrong"><span class="ci">③</span><div>Himawari 5 was repaired and reused.<span class="reason">→ 本文に記述なし</span></div></li>
+        <li class="wrong"><span class="ci">④</span><div>Himawari 6 was launched immediately.<span class="reason">→ ひまわり6号打上は2005年（2年後）</span></div></li>
+      </ul>
+
+      <!-- timeline -->
+      <div class="fig-box">
+        <svg viewBox="0 0 520 60" xmlns="http://www.w3.org/2000/svg" style="max-width:520px;">
+          <line x1="20" y1="30" x2="500" y2="30" stroke="#ccc" stroke-width="2"/>
+          <!-- ひまわり5終了 -->
+          <circle cx="120" cy="30" r="6" fill="#c0392b"/>
+          <text x="120" y="20" text-anchor="middle" font-size="10" fill="#c0392b">2003.5</text>
+          <text x="120" y="50" text-anchor="middle" font-size="9" fill="#888">5号運用終了</text>
+          <!-- 米国衛星期間 -->
+          <rect x="122" y="23" width="158" height="14" rx="3" fill="#fdecea" stroke="#f1948a"/>
+          <text x="201" y="33" text-anchor="middle" font-size="9" fill="#c0392b">米国衛星使用（約2年）</text>
+          <!-- ひまわり6打上 -->
+          <circle cx="280" cy="30" r="6" fill="#2471a3"/>
+          <text x="280" y="20" text-anchor="middle" font-size="10" fill="#2471a3">2005.2</text>
+          <text x="280" y="50" text-anchor="middle" font-size="9" fill="#888">6号打上</text>
+          <!-- 稼働開始 -->
+          <circle cx="360" cy="30" r="6" fill="#1e8449"/>
+          <text x="360" y="20" text-anchor="middle" font-size="10" fill="#1e8449">2005.6</text>
+          <text x="360" y="50" text-anchor="middle" font-size="9" fill="#888">6号稼働開始</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Part B 広告 -->
+  <h3 style="font-size:.95rem;margin:.8rem 0;color:var(--accent2);">Ｂ　English Summer Camps 2008 広告</h3>
+
+  <!-- 問1 39 -->
+  <div class="problem-block">
+    <div class="pb-header"><span class="badge">問1 / 39</span> コース開始時に学生が求められること</div>
+    <div class="pb-body">
+      <ul class="choices">
+        <li class="wrong"><span class="ci">①</span><div>have reserved a hotel room<span class="reason">→ 記述なし（学生寮の案内はあるが、ホテル予約は無関係）</span></div></li>
+        <li class="wrong"><span class="ci">②</span><div>bring money for their tuition fees<span class="reason">→ 授業料はコース開始前に支払い済みが必要</span></div></li>
+        <li class="correct"><span class="ci">③</span><div>take an English placement test<span class="reason">→「Students are tested on arrival and placed in the level appropriate to their language ability」</span></div></li>
+        <li class="wrong"><span class="ci">④</span><div>visit the office with their sponsors<span class="reason">→ 記述なし</span></div></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 問2 40 -->
+  <div class="problem-block">
+    <div class="pb-header"><span class="badge">問2 / 40</span> 6月初めに2週間コース＋シングル宿泊を支払う場合の合計</div>
+    <div class="pb-body">
+      <div class="calc-box">
+        <div class="calc-row"><span>2週間コース授業料（5/15以降）</span><span>$670</span></div>
+        <div class="calc-row"><span>シングルルーム　$250/週 × 2週</span><span>$500</span></div>
+        <div class="calc-row"><span>合計</span><span>$1,170</span></div>
+      </div>
+      <ul class="choices" style="margin-top:.6rem;">
+        <li class="wrong"><span class="ci">①</span><div>$870</div></li>
+        <li class="wrong"><span class="ci">②</span><div>$920</div></li>
+        <li class="wrong"><span class="ci">③</span><div>$1,120</div></li>
+        <li class="correct"><span class="ci">④</span><div>$1,170<span class="reason">→ 670＋500＝1,170。6月1日は「by May 15」の期限後なので授業料は$670</span></div></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 問3 41 -->
+  <div class="problem-block">
+    <div class="pb-header"><span class="badge">問3 / 41</span> 返金を受けるためのキャンセル期限</div>
+    <div class="pb-body">
+      <div class="passage">
+        「If you have to withdraw… no later than <strong>June 30</strong>, then all the fees… will be returned.
+        If you have to withdraw after June 30, we <strong>cannot return any fees</strong>.」
+      </div>
+      <ul class="choices">
+        <li class="wrong"><span class="ci">①</span><div>May 15</div></li>
+        <li class="wrong"><span class="ci">②</span><div>June 15</div></li>
+        <li class="correct"><span class="ci">③</span><div>June 30<span class="reason">→ 6月30日までならば全額返金。それ以降は不可</span></div></li>
+        <li class="wrong"><span class="ci">④</span><div>July 28</div></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== ③ ビジュアル（第５問） ===================== -->
+<div id="s3" class="section">
+  <div class="section-title"><span class="num">SECTION 3</span>ビジュアル問題 — 文字・画像情報の照合（第５問）</div>
+
+  <!-- A 動物 -->
+  <div class="problem-block">
+    <div class="pb-header"><span class="badge">問A / 42</span> 猫と犬の絵に合う説明</div>
+    <div class="pb-body">
+      <p style="font-size:13px;margin-bottom:.6rem;color:var(--ink-soft);">絵の内容：猫が毛を逆立てて威嚇し、犬が驚いている場面</p>
+      <ul class="choices">
+        <li class="wrong"><span class="ci">①</span><div>escape the area as quickly as possible（逃走）<span class="reason">→ 猫も犬も逃げていない</span></div></li>
+        <li class="correct"><span class="ci">②</span><div>the fur of an animal's body stands up, making it look larger and more frightening（毛を逆立てて威嚇）<span class="reason">→ 猫が毛を逆立てて身体を大きく見せる防衛反応。絵と一致</span></div></li>
+        <li class="wrong"><span class="ci">③</span><div>change their color to match their surroundings（擬態）<span class="reason">→ 色を変えている様子はない</span></div></li>
+        <li class="wrong"><span class="ci">④</span><div>imitating the pose of that animal（模倣）<span class="reason">→ 猫と犬の姿勢は全く異なり、模倣関係ではない</span></div></li>
+      </ul>
+
+      <!-- SVG diagram -->
+      <div class="fig-box">
+        <svg viewBox="0 0 360 130" xmlns="http://www.w3.org/2000/svg" style="max-width:360px;">
+          <!-- Cat (puffed up) -->
+          <ellipse cx="80" cy="80" rx="30" ry="28" fill="#e8e0d4" stroke="#aaa"/>
+          <!-- spiky fur lines -->
+          <g stroke="#888" stroke-width="1.5">
+            <line x1="80" y1="52" x2="75" y2="40"/>
+            <line x1="80" y1="52" x2="85" y2="40"/>
+            <line x1="65" y1="58" x2="55" y2="47"/>
+            <line x1="95" y1="58" x2="105" y2="47"/>
+            <line x1="55" y1="72" x2="42" y2="68"/>
+            <line x1="105" y1="72" x2="118" y2="68"/>
+          </g>
+          <!-- cat face -->
+          <circle cx="70" cy="70" r="3" fill="#555"/>
+          <circle cx="90" cy="70" r="3" fill="#555"/>
+          <path d="M75 82 Q80 86 85 82" stroke="#555" stroke-width="1.5" fill="none"/>
+          <!-- cat ears -->
+          <polygon points="62,58 55,42 70,52" fill="#c8b8a8" stroke="#aaa"/>
+          <polygon points="98,58 105,42 90,52" fill="#c8b8a8" stroke="#aaa"/>
+          <!-- tail up -->
+          <path d="M110,80 Q130,50 125,35" stroke="#aaa" stroke-width="3" fill="none"/>
+          <text x="80" y="118" text-anchor="middle" font-size="10" fill="#666">毛を逆立てた猫</text>
+
+          <!-- arrow -->
+          <path d="M150 75 L210 75" stroke="#c0392b" stroke-width="2" marker-end="url(#arrowhead)"/>
+          <defs>
+            <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="6" refY="3" orient="auto">
+              <polygon points="0 0, 8 3, 0 6" fill="#c0392b"/>
+            </marker>
+          </defs>
+          <text x="180" y="68" text-anchor="middle" font-size="10" fill="#c0392b">威嚇</text>
+
+          <!-- Dog (startled) -->
+          <ellipse cx="270" cy="85" rx="28" ry="22" fill="#d8c8b0" stroke="#aaa"/>
+          <circle cx="258" cy="76" r="3" fill="#555"/>
+          <circle cx="278" cy="76" r="3" fill="#555"/>
+          <path d="M263 88 Q270 92 277 88" stroke="#555" stroke-width="1.5" fill="none"/>
+          <!-- dog ears hanging -->
+          <path d="M248,75 Q238,65 240,80" stroke="#aaa" stroke-width="2" fill="#c8a870"/>
+          <path d="M292,75 Q302,65 300,80" stroke="#aaa" stroke-width="2" fill="#c8a870"/>
+          <!-- tail down -->
+          <path d="M298,90 Q316,105 310,118" stroke="#aaa" stroke-width="3" fill="none"/>
+          <text x="270" y="118" text-anchor="middle" font-size="10" fill="#666">驚いた犬</text>
+
+          <!-- label top -->
+          <text x="180" y="22" text-anchor="middle" font-size="11" fill="#c0392b" font-weight="bold">② 防衛反応：毛を立てて大きく見せる</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- B 抽象画 -->
+  <div class="problem-block">
+    <div class="pb-header"><span class="badge">問B / 43</span> 文章に合う抽象画</div>
+    <div class="pb-body">
+      <div class="answer-box">
+        <div class="ans-label">正解</div>
+        <div class="ans-val">③</div>
+      </div>
+      <p style="font-size:13px;margin:.6rem 0;font-weight:700;">文章の要素チェックリスト：</p>
+
+      <!-- Checklist diagram -->
+      <div class="fig-box">
+        <svg viewBox="0 0 500 200" xmlns="http://www.w3.org/2000/svg" style="max-width:500px;">
+          <!-- Drawing area -->
+          <rect x="200" y="10" width="280" height="180" rx="4" fill="white" stroke="#ccc"/>
+
+          <!-- two rows circles at bottom -->
+          <g fill="none" stroke="#888" stroke-width="1.5">
+            <circle cx="215" cy="175" r="5"/> <circle cx="228" cy="175" r="5"/>
+            <circle cx="241" cy="175" r="5"/> <circle cx="254" cy="175" r="5"/>
+            <circle cx="267" cy="175" r="5"/>
+            <circle cx="215" cy="188" r="5"/> <circle cx="228" cy="188" r="5"/>
+            <circle cx="241" cy="188" r="5"/>
+          </g>
+
+          <!-- large square upper area, with moon to LEFT -->
+          <rect x="240" y="20" width="60" height="55" rx="2" fill="none" stroke="#555" stroke-width="2"/>
+          <!-- moon to left of square -->
+          <path d="M228,30 A18,18 0 1,1 228,68 A10,10 0 1,0 228,30Z" fill="#d4c0a0" stroke="#aaa" stroke-width="1"/>
+
+          <!-- vertical dotted line to RIGHT of square -->
+          <line x1="305" y1="15" x2="305" y2="160" stroke="#888" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+          <!-- solid diagonal line upper-left to lower-right -->
+          <line x1="205" y1="20" x2="470" y2="160" stroke="#333" stroke-width="2"/>
+
+          <!-- horizontal line in lower half, crossing diagonal -->
+          <line x1="205" y1="120" x2="470" y2="120" stroke="#333" stroke-width="2"/>
+
+          <!-- arrow below horizontal, pointing toward dotted line (rightward) -->
+          <polygon points="280,140 295,132 295,148" fill="#555"/>
+          <line x1="255" y1="140" x2="293" y2="140" stroke="#555" stroke-width="2"/>
+
+          <!-- annotation labels -->
+          <text x="195" y="42" text-anchor="end" font-size="9" fill="#1e8449">⬤ 月型</text>
+          <text x="195" y="52" text-anchor="end" font-size="9" fill="#1e8449">（正方形の左）</text>
+          <text x="195" y="78" text-anchor="end" font-size="9" fill="#2471a3">⬤ 大きな正方形</text>
+          <text x="195" y="88" text-anchor="end" font-size="9" fill="#2471a3">（上部）</text>
+          <text x="195" y="110" text-anchor="end" font-size="9" fill="#c0392b">/ 実線（左上→右下）</text>
+          <text x="195" y="128" text-anchor="end" font-size="9" fill="#888">― 水平線</text>
+          <text x="195" y="148" text-anchor="end" font-size="9" fill="#888">→ 矢印（点線方向）</text>
+          <text x="195" y="168" text-anchor="end" font-size="9" fill="#555">○○ 丸2列（下部）</text>
+          <text x="318" y="12" font-size="9" fill="#888">点線（正方形の右）</text>
+        </svg>
+      </div>
+
+      <div class="explain">
+        <strong>正解③の根拠：</strong><br>
+        <span class="elem">月型</span>が正方形の<strong>左</strong>（②④は右） ／
+        矢印が<strong>左向き</strong>（③は左矢印、②④は右矢印） ／
+        点線が正方形の右にある → ①③が候補。<br>
+        ①は矢印が点線方向（右）を向いていないため不可 → <strong>③が正解</strong>。
+      </div>
+    </div>
+  </div>
+
+  <!-- C 漫画 -->
+  <div class="problem-block">
+    <div class="pb-header"><span class="badge">問C / 44</span> 漫画の内容に最も近いもの（アーチェリー）</div>
+    <div class="pb-body">
+      <div class="answer-box">
+        <div class="ans-label">正解</div>
+        <div class="ans-val">①</div>
+      </div>
+
+      <!-- 4-panel summary -->
+      <div class="fig-box">
+        <svg viewBox="0 0 520 100" xmlns="http://www.w3.org/2000/svg" style="max-width:520px;">
+          <!-- Panel borders -->
+          <rect x="5"   y="10" width="110" height="80" rx="4" fill="#fafaf8" stroke="#ccc" stroke-width="1.5"/>
+          <rect x="135" y="10" width="110" height="80" rx="4" fill="#fafaf8" stroke="#ccc" stroke-width="1.5"/>
+          <rect x="265" y="10" width="110" height="80" rx="4" fill="#fafaf8" stroke="#ccc" stroke-width="1.5"/>
+          <rect x="395" y="10" width="120" height="80" rx="4" fill="#fafaf8" stroke="#ccc" stroke-width="1.5"/>
+
+          <!-- arrows between panels -->
+          <text x="122" y="55" font-size="14" fill="#aaa">→</text>
+          <text x="252" y="55" font-size="14" fill="#aaa">→</text>
+          <text x="382" y="55" font-size="14" fill="#aaa">→</text>
+
+          <!-- Panel 1: woman shoots, arrow falls short -->
+          <text x="60" y="30" text-anchor="middle" font-size="9" fill="#666" font-weight="bold">① 射つ</text>
+          <line x1="20" y1="60" x2="80" y2="60" stroke="#2471a3" stroke-width="1.5" marker-end="url(#a2)"/>
+          <defs><marker id="a2" markerWidth="6" markerHeight="5" refX="5" refY="2.5" orient="auto"><polygon points="0 0,6 2.5,0 5" fill="#2471a3"/></marker></defs>
+          <text x="40" y="78" text-anchor="middle" font-size="9" fill="#c0392b">矢が届かない</text>
+          <circle cx="95" cy="50" r="10" fill="none" stroke="#888" stroke-width="1.5"/><!-- target far -->
+          <circle cx="95" cy="50" r="5" fill="none" stroke="#888" stroke-width="1"/>
+
+          <!-- Panel 2: brother moves target -->
+          <text x="190" y="30" text-anchor="middle" font-size="9" fill="#666" font-weight="bold">② 兄が的を移動</text>
+          <circle cx="170" cy="55" r="10" fill="none" stroke="#888" stroke-width="1.5"/>
+          <circle cx="170" cy="55" r="5" fill="none" stroke="#888" stroke-width="1"/>
+          <text x="180" y="78" text-anchor="middle" font-size="8" fill="#1e8449">落下地点へ移動</text>
+
+          <!-- Panel 3: woman shoots again -->
+          <text x="320" y="30" text-anchor="middle" font-size="9" fill="#666" font-weight="bold">③ 再び射つ</text>
+          <line x1="280" y1="60" x2="345" y2="45" stroke="#2471a3" stroke-width="1.5" marker-end="url(#a3)"/>
+          <defs><marker id="a3" markerWidth="6" markerHeight="5" refX="5" refY="2.5" orient="auto"><polygon points="0 0,6 2.5,0 5" fill="#2471a3"/></marker></defs>
+          <text x="320" y="78" text-anchor="middle" font-size="8" fill="#c0392b">矢が元の的の位置へ！</text>
+
+          <!-- Panel 4: surprise -->
+          <text x="455" y="30" text-anchor="middle" font-size="9" fill="#666" font-weight="bold">④ 二人が驚く</text>
+          <text x="455" y="55" text-anchor="middle" font-size="18" fill="#f0ad4e">★</text>
+          <text x="455" y="78" text-anchor="middle" font-size="8" fill="#888">移動前の位置に命中</text>
+        </svg>
+      </div>
+
+      <ul class="choices">
+        <li class="correct"><span class="ci">①</span><div>的を移動させたのに、矢が移動前の場所に到達した<span class="reason">→ 4コマすべての記述と一致</span></div></li>
+        <li class="wrong"><span class="ci">②</span><div>普段は正確なのに外れたので二人が驚く<span class="reason">→ 1コマ目と矛盾（驚きは4コマ目）</span></div></li>
+        <li class="wrong"><span class="ci">③</span><div>距離を縮めたら徐々に当たるようになった<span class="reason">→ 3文の「徐々に当たる」は絵と矛盾</span></div></li>
+        <li class="wrong"><span class="ci">④</span><div>とうとう木に命中して喜んだ<span class="reason">→ 4コマ目は喜びではなく驚き</span></div></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== ④ 物語文（第６問） ===================== -->
+<div id="s4" class="section">
+  <div class="section-title"><span class="num">SECTION 4</span>物語文 — IT革命と仕事の変化（第６問）</div>
+
+  <div class="explain" style="margin-bottom:1.2rem;">
+    <strong>全体像：</strong>Annという大学3年生が就職活動を通じてIT革命による仕事の変化を学ぶ。<br>
+    段落構成は「<em>問題提起</em>（1-2）→ <em>新モデル①海外委託</em>（3-4）→ <em>新モデル②分散協業</em>（5-6）→ <em>Ann の決意</em>（7）」。
+  </div>
+
+  <!-- 問1 45 -->
+  <div class="problem-block">
+    <div class="pb-header"><span class="badge">問1 / 45</span> Annが「以前では想像できなかった働き方」に気づいた理由</div>
+    <div class="pb-body">
+      <ul class="choices">
+        <li class="wrong"><span class="ci">①</span><div>インターネット上のデータをもはや効率よく処理できない<span class="reason">→ 第2段落第1文と矛盾（処理速度は劇的に上昇）</span></div></li>
+        <li class="wrong"><span class="ci">②</span><div>建築家のニーズがここ20年で急増した<span class="reason">→ 記述なし</span></div></li>
+        <li class="wrong"><span class="ci">③</span><div>IT革命の影響はもはや過去のものと考えている<span class="reason">→ 記述なし（逆に今まさに進行中）</span></div></li>
+        <li class="correct"><span class="ci">④</span><div>過去とは全く異なるやり方で情報を処理している<span class="reason">→ 第1段落第5・6文「The IT Revolution refers to the dramatic change in the way information is perceived and used」</span></div></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 問2 46 -->
+  <div class="problem-block">
+    <div class="pb-header"><span class="badge">問2 / 46</span>「doing business no longer relies on location」の意味</div>
+    <div class="pb-body">
+      <div class="passage">"new information-sharing software has made cooperation at a distance <strong>convenient and efficient</strong>."</div>
+      <ul class="choices">
+        <li class="wrong"><span class="ci">①</span><div>互いに物理的に近い場所にいなければならない<span class="reason">→ 第2段落第3文と矛盾</span></div></li>
+        <li class="wrong"><span class="ci">②</span><div>海外に頻繁に行く必要がある<span class="reason">→ 本文の趣旨と逆（移動不要が趣旨）</span></div></li>
+        <li class="wrong"><span class="ci">③</span><div>情報を使うことが利潤より重要<span class="reason">→ 記述なし</span></div></li>
+        <li class="correct"><span class="ci">④</span><div>同じ場所にいなくてもチームとして成功できる<span class="reason">→ 「cooperation at a distance」が直接の根拠</span></div></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 問3 47 -->
+  <div class="problem-block">
+    <div class="pb-header"><span class="badge">問3 / 47</span> 第3段落の例：作業の流れ</div>
+    <div class="pb-body">
+      <!-- flow diagram -->
+      <div class="fig-box">
+        <svg viewBox="0 0 500 70" xmlns="http://www.w3.org/2000/svg" style="max-width:500px;">
+          <rect x="5"   y="10" width="130" height="50" rx="5" fill="#eaf4fb" stroke="#85c1e9" stroke-width="1.5"/>
+          <text x="70" y="32" text-anchor="middle" font-size="10" fill="#2471a3" font-weight="bold">米国企業</text>
+          <text x="70" y="46" text-anchor="middle" font-size="9" fill="#555">請求書等をスキャン</text>
+
+          <text x="148" y="37" text-anchor="middle" font-size="14" fill="#aaa">→</text>
+
+          <rect x="165" y="10" width="130" height="50" rx="5" fill="#fdecea" stroke="#f1948a" stroke-width="1.5"/>
+          <text x="230" y="32" text-anchor="middle" font-size="10" fill="#c0392b" font-weight="bold">コスタリカ</text>
+          <text x="230" y="46" text-anchor="middle" font-size="9" fill="#555">基本的な会計処理</text>
+
+          <text x="308" y="37" text-anchor="middle" font-size="14" fill="#aaa">→</text>
+
+          <rect x="325" y="10" width="160" height="50" rx="5" fill="#eafaf1" stroke="#82e0aa" stroke-width="1.5"/>
+          <text x="405" y="32" text-anchor="middle" font-size="10" fill="#1e8449" font-weight="bold">米国企業（戻る）</text>
+          <text x="405" y="46" text-anchor="middle" font-size="9" fill="#555">高度な分析・完成</text>
+        </svg>
+      </div>
+      <ul class="choices">
+        <li class="wrong"><span class="ci">①</span><div>米国→コスタリカで完成<span class="reason">→ 仕上げは米国に戻る</span></div></li>
+        <li class="wrong"><span class="ci">②</span><div>コスタリカ→米国で完成<span class="reason">→ 最初は米国</span></div></li>
+        <li class="correct"><span class="ci">③</span><div>米国→コスタリカ→米国（完成）<span class="reason">→ 第3段落第5〜8文と完全一致</span></div></li>
+        <li class="wrong"><span class="ci">④</span><div>コスタリカ→米国→コスタリカ<span class="reason">→ 順序が逆</span></div></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 問4 48 -->
+  <div class="problem-block">
+    <div class="pb-header"><span class="badge">問4 / 48</span> 第4段落：IT革命がもたらした変化</div>
+    <div class="pb-body">
+      <ul class="choices">
+        <li class="wrong"><span class="ci">①</span><div>仕事のコストを下げていない<span class="reason">→ 第4段落第2文「at a far lower cost」と矛盾</span></div></li>
+        <li class="correct"><span class="ci">②</span><div>企業がコールセンターを置く場所に影響を与えた<span class="reason">→ インドや中国にコールセンターが設置されている例が正確に一致</span></div></li>
+        <li class="wrong"><span class="ci">③</span><div>中国語話者のニーズを増加させた<span class="reason">→ 中国の人が「日本語で」対応。中国語需要ではない</span></div></li>
+        <li class="wrong"><span class="ci">④</span><div>コールセンターの必要性をなくした<span class="reason">→ 第4段落第3文と真逆</span></div></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 問5 49 -->
+  <div class="problem-block">
+    <div class="pb-header"><span class="badge">問5 / 49</span> 第3〜7段落を3グループに分けると？</div>
+    <div class="pb-body">
+      <div class="answer-box">
+        <div class="ans-label">正解</div>
+        <div class="ans-val">② → (3)(4) ｜ (5)(6) ｜ (7)</div>
+      </div>
+      <div class="para-group">
+        <div class="para-block g1">(3)<div class="label">海外委託①</div></div>
+        <div class="para-block g1">(4)<div class="label">海外委託②</div></div>
+        <div class="group-connector">｜</div>
+        <div class="para-block g2">(5)<div class="label">分散協業①</div></div>
+        <div class="para-block g2">(6)<div class="label">分散協業②</div></div>
+        <div class="group-connector">｜</div>
+        <div class="para-block g3">(7)<div class="label">Ann の決意</div></div>
+      </div>
+      <div class="explain">
+        ・第3〜4段落は "Another example of <strong>this arrangement</strong>" という語でつながり、<strong>大企業が別会社に業務委託するモデル</strong>を2例で説明。<br>
+        ・第5〜6段落は "<strong>A second business model</strong>" から始まり、<strong>フリーランスの分散協業</strong>を2例で説明。<br>
+        ・第7段落はまとめ：Annの気づきと進路決定。
+      </div>
+    </div>
+  </div>
+
+  <!-- 問6 50 -->
+  <div class="problem-block">
+    <div class="pb-header"><span class="badge">問6 / 50</span> Annが仕事を始めたとき</div>
+    <div class="pb-body">
+      <ul class="choices">
+        <li class="correct"><span class="ci">①</span><div>一緒に仕事をする人と同じ場所にいないかもしれない<span class="reason">→ 第7段落：フリーランスとして様々な国の人と協業すると記述</span></div></li>
+        <li class="wrong"><span class="ci">②</span><div>フリーダイヤルのコールセンターで働く<span class="reason">→ 記述なし。建築関係の専門家志望</span></div></li>
+        <li class="wrong"><span class="ci">③</span><div>雇用主の都市に引っ越す<span class="reason">→ IT革命で場所に縛られない働き方が可能</span></div></li>
+        <li class="wrong"><span class="ci">④</span><div>定年まで勤める会社に就職したい<span class="reason">→ フリーランス志望。記述なし</span></div></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 問7 51 -->
+  <div class="problem-block">
+    <div class="pb-header"><span class="badge">問7 / 51</span> 記事が論じているIT革命の影響</div>
+    <div class="pb-body">
+      <ul class="choices">
+        <li class="wrong"><span class="ci">①</span><div>企業ではなく働く人への大きな影響<span class="reason">→ 企業（コールセンター設置・業務委託）にも影響あり。「企業を除く」は不正確</span></div></li>
+        <li class="wrong"><span class="ci">②</span><div>働く人への限定的な影響<span class="reason">→ 影響は劇的（dramatic change）</span></div></li>
+        <li class="correct"><span class="ci">③</span><div>企業と働く人の双方への大きな影響<span class="reason">→ 企業（海外委託・コールセンター）と個人（フリーランス協業・Annの変化）の両面を網羅</span></div></li>
+        <li class="wrong"><span class="ci">④</span><div>わずかな影響<span class="reason">→ 第1段落「dramatic change」と矛盾</span></div></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== ⑤ 構文 ===================== -->
+<div id="s5" class="section">
+  <div class="section-title"><span class="num">SECTION 5</span>構文</div>
+
+  <div class="explain" style="margin-bottom:1.2rem;">
+    このセクションでは頻出の慣用表現・構文を整理します。すべて<strong>入試頻出</strong>なので、表現ごと覚えましょう。
+  </div>
+
+  <!-- 整序 -->
+  <h3 style="font-size:.9rem;color:var(--accent2);margin-bottom:.8rem;">[1] 語句整序</h3>
+
+  <!-- (1) had no choice but to -->
+  <div class="problem-block">
+    <div class="pb-header"><span class="badge">(1)</span> had no choice but to go</div>
+    <div class="pb-body">
+      <p style="font-size:13px;color:var(--ink-soft);margin-bottom:.5rem;">「行かざるを得なかった」</p>
+      <div class="reorder-wrap">
+        <span class="token key">had</span>
+        <span class="token key">no</span>
+        <span class="token key">choice</span>
+        <span class="token key">but</span>
+        <span class="token key">to</span>
+        <span class="token normal">go</span>
+      </div>
+      <div class="explain"><span class="key-point">▶ have no choice but to不定詞</span>「〜するより仕方ない」= have to / must</div>
+    </div>
+  </div>
+
+  <!-- (2) can't help but -->
+  <div class="problem-block">
+    <div class="pb-header"><span class="badge">(2)</span> I can't help but wonder what's</div>
+    <div class="pb-body">
+      <p style="font-size:13px;color:var(--ink-soft);margin-bottom:.5rem;">「〜とついつい思ってしまう」</p>
+      <div class="reorder-wrap">
+        <span class="token key">can't</span>
+        <span class="token key">help</span>
+        <span class="token key">but</span>
+        <span class="token normal">wonder</span>
+        <span class="token normal">what's</span>
+      </div>
+      <div class="explain"><span class="key-point">▶ can't help but 原形</span>「〜せずにはいられない」<br>≒ cannot help -ing（動名詞版も頻出）</div>
+    </div>
+  </div>
+
+  <!-- (3) get accustomed to -->
+  <div class="problem-block">
+    <div class="pb-header"><span class="badge">(3)</span> You'll soon get accustomed to living in</div>
+    <div class="pb-body">
+      <div class="reorder-wrap">
+        <span class="token key">get</span>
+        <span class="token key">accustomed</span>
+        <span class="token key">to</span>
+        <span class="token normal">living</span>
+        <span class="token normal">in</span>
+      </div>
+      <div class="explain"><span class="key-point">▶ get/be accustomed to -ing</span>「〜に慣れる」—— <em>to</em> は前置詞なので動名詞が続く！<br>同義：get used to -ing / be used to -ing</div>
+    </div>
+  </div>
+
+  <!-- (4) there's no denying -->
+  <div class="problem-block">
+    <div class="pb-header"><span class="badge">(4)</span> There's no denying his honesty</div>
+    <div class="pb-body">
+      <div class="reorder-wrap">
+        <span class="token key">There's</span>
+        <span class="token key">no</span>
+        <span class="token key">denying</span>
+        <span class="token normal">his honesty</span>
+      </div>
+      <div class="explain"><span class="key-point">▶ There is no -ing</span>「〜することは不可能だ」<br>類例：There is no telling…「〜はわからない」</div>
+    </div>
+  </div>
+
+  <!-- (5) of one's own making -->
+  <div class="problem-block">
+    <div class="pb-header"><span class="badge">(5)</span> a disaster of our government's own making</div>
+    <div class="pb-body">
+      <div class="reorder-wrap">
+        <span class="token key">of</span>
+        <span class="token normal">our government's</span>
+        <span class="token key">own</span>
+        <span class="token key">making</span>
+      </div>
+      <div class="explain"><span class="key-point">▶ of one's own + 動名詞</span>「自らが〜した〜」<br>例：a book of his own writing「彼自身が書いた本」</div>
+    </div>
+  </div>
+
+  <!-- (6) no use crying -->
+  <div class="problem-block">
+    <div class="pb-header"><span class="badge">(6)</span> It's no use crying over spilt milk</div>
+    <div class="pb-body">
+      <div class="reorder-wrap">
+        <span class="token key">It's</span>
+        <span class="token key">no</span>
+        <span class="token key">use</span>
+        <span class="token normal">crying</span>
+        <span class="token normal">over</span>
+        <span class="token normal">spilt milk</span>
+      </div>
+      <div class="explain"><span class="key-point">▶ It is no use -ing</span>「〜しても無駄だ」<br>ことわざ：「覆水盆に返らず」—— <em>spilt milk</em>「こぼれたミルク」</div>
+    </div>
+  </div>
+
+  <!-- (7) has a habit of -->
+  <div class="problem-block">
+    <div class="pb-header"><span class="badge">(7)</span> has a habit of going jogging before breakfast</div>
+    <div class="pb-body">
+      <div class="reorder-wrap">
+        <span class="token key">has</span>
+        <span class="token key">a habit</span>
+        <span class="token key">of</span>
+        <span class="token normal">going jogging</span>
+        <span class="token normal">before breakfast</span>
+      </div>
+      <div class="explain"><span class="key-point">▶ have a habit of -ing</span>「〜する習慣がある」<br>= make it a habit to不定詞（to不定詞版も覚えよう）</div>
+    </div>
+  </div>
+
+  <!-- 和訳 -->
+  <h3 style="font-size:.9rem;color:var(--accent2);margin:1.4rem 0 .8rem;">[2] 和訳</h3>
+
+  <div class="problem-block">
+    <div class="pb-header"><span class="badge">(1)</span> Getting used to a foreign culture…</div>
+    <div class="pb-body">
+      <div class="passage">Getting used to a foreign culture is a process that <em>takes some time</em>.</div>
+      <div class="answer-box"><div class="ans-label">訳</div><div class="ans-val">外国の文化に慣れるのは、時間のかかる過程だ。</div></div>
+      <div class="explain">動名詞句 <strong>Getting used to…</strong> が主語。<em>that takes some time</em> は process を修飾する関係詞節。</div>
+    </div>
+  </div>
+
+  <div class="problem-block">
+    <div class="pb-header"><span class="badge">(2)</span> All of us had little choice but to agree…</div>
+    <div class="pb-body">
+      <div class="passage">All of us had <em>little</em> choice but to agree what he suggested.</div>
+      <div class="answer-box"><div class="ans-label">訳</div><div class="ans-val">私たちは皆、彼が提案したことに同意する以外にほとんど選択肢がなかった。</div></div>
+      <div class="explain"><em>little choice</em>「ほとんど選択肢がない」→ <em>no choice</em> より程度が弱い表現。</div>
+    </div>
+  </div>
+
+  <div class="problem-block">
+    <div class="pb-header"><span class="badge">(3)</span> Rick came close to losing his house…</div>
+    <div class="pb-body">
+      <div class="passage">Rick came <em>close to</em> losing his house in the earthquake.</div>
+      <div class="answer-box"><div class="ans-label">訳</div><div class="ans-val">リックは地震で危うく家を失うところだった。</div></div>
+      <div class="explain"><span class="key-point">▶ come close to -ing</span>「危うく〜しそうになる」— come near to -ing とも言う。</div>
+    </div>
+  </div>
+
+  <div class="problem-block">
+    <div class="pb-header"><span class="badge">(4)</span> there's no point in taking a camera…</div>
+    <div class="pb-body">
+      <div class="passage">You aren't allowed to take photographs, so there's <em>no point in</em> taking a camera.</div>
+      <div class="answer-box"><div class="ans-label">訳</div><div class="ans-val">写真を撮ることが許されていないのだから、カメラを持って行っても無駄だよ。</div></div>
+      <div class="explain"><span class="key-point">▶ there is no point in -ing</span>「〜しても無意味だ」= It is no use -ing と同義。</div>
+    </div>
+  </div>
+
+  <div class="problem-block">
+    <div class="pb-header"><span class="badge">(5)</span> are in the habit of eating four meals…</div>
+    <div class="pb-body">
+      <div class="passage">The people on the island are <em>in the habit of</em> eating four meals a day.</div>
+      <div class="answer-box"><div class="ans-label">訳</div><div class="ans-val">その島の人々は、1日4食食べることにしている。</div></div>
+      <div class="explain"><span class="key-point">▶ be in the habit of -ing</span>「〜する習慣がある」= have a habit of -ing</div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<script>
+function show(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('visible'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('visible');
+  btn.classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+</script>
+</body>
+</html>
